@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\ell>2$ be an integer. For a positive integer $n$, list its positive divisors in increasing order as $1=d_1<\\cdots<d_{\\tau(n)}=n$.",
+      "id": "en-divisor-order",
+      "lean_fragment": "(let countBlocks : ℕ → ℕ → ℕ := fun ℓ n =>\n   let divisorAt : ℕ → ℕ := Nat.nth (· ∣ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $f_\\ell(n)$ count the starting indices $1\\le i\\le \\tau(n)-\\ell+1$ for which\n$$\n\\gcd(d_{i+j_1},d_{i+j_2})=1\n\\qquad \\text{for all } 0\\le j_1<j_2\\le\\ell-1.\n$$\nEach block consists of the $\\ell$ entries $d_i,\\ldots,d_{i+\\ell-1}$. If $\\tau(n)<\\ell$, set $f_\\ell(n)=0$.",
+      "id": "en-block-starts",
+      "lean_fragment": "   (Finset.univ.filter (fun i : Fin (n.divisors.card + 1 - ℓ) =>\n     ∀ j₁ j₂ : Fin ℓ, j₁ < j₂ →\n       Nat.Coprime (divisorAt ((i : ℕ) + (j₁ : ℕ)))\n         (divisorAt ((i : ℕ) + (j₂ : ℕ))))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\gcd(d_{i+j_1},d_{i+j_2})=1\n\\qquad \\text{for all } 0\\le j_1<j_2\\le\\ell-1.\n$$",
+      "id": "en-pairwise",
+      "lean_fragment": "     ∀ j₁ j₂ : Fin ℓ, j₁ < j₂ →\n       Nat.Coprime (divisorAt ((i : ℕ) + (j₁ : ℕ)))\n         (divisorAt ((i : ℕ) + (j₂ : ℕ))))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $\\ell>2$, does there exist a real constant $C_\\ell$ such that every positive integer $X$ satisfies",
+      "id": "en-bound-quantifiers",
+      "lean_fragment": " ∀ ℓ : ℕ, 2 < ℓ → ∃ C : ℝ, ∀ X : ℕ, 0 < X →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\frac{1}{X}\\sum_{n=1}^{X} f_\\ell(n)\\le C_\\ell \\,?\n$$",
+      "id": "en-mean",
+      "lean_fragment": "   let total : ℕ := (Finset.range X).sum (fun k => countBlocks ℓ (k + 1))\n   (total : ℝ) / (X : ℝ) ≤ C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $\\ell>2$ 为整数。对正整数 $n$，将其正因子按递增顺序写为 $1=d_1<\\cdots<d_{\\tau(n)}=n$。",
+      "id": "zh-divisor-order",
+      "lean_fragment": "(let countBlocks : ℕ → ℕ → ℕ := fun ℓ n =>\n   let divisorAt : ℕ → ℕ := Nat.nth (· ∣ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "记 $f_\\ell(n)$ 为满足下式的起点 $1\\le i\\le\\tau(n)-\\ell+1$ 的个数。\n$$\n\\gcd(d_{i+j_1},d_{i+j_2})=1\n\\qquad \\text{对所有 } 0\\le j_1<j_2\\le\\ell-1.\n$$\n每个区块由 $d_i,\\ldots,d_{i+\\ell-1}$ 共 $\\ell$ 项组成。若 $\\tau(n)<\\ell$，则令 $f_\\ell(n)=0$。",
+      "id": "zh-block-starts",
+      "lean_fragment": "   (Finset.univ.filter (fun i : Fin (n.divisors.card + 1 - ℓ) =>\n     ∀ j₁ j₂ : Fin ℓ, j₁ < j₂ →\n       Nat.Coprime (divisorAt ((i : ℕ) + (j₁ : ℕ)))\n         (divisorAt ((i : ℕ) + (j₂ : ℕ))))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\gcd(d_{i+j_1},d_{i+j_2})=1\n\\qquad \\text{对所有 } 0\\le j_1<j_2\\le\\ell-1.\n$$",
+      "id": "zh-pairwise",
+      "lean_fragment": "     ∀ j₁ j₂ : Fin ℓ, j₁ < j₂ →\n       Nat.Coprime (divisorAt ((i : ℕ) + (j₁ : ℕ)))\n         (divisorAt ((i : ℕ) + (j₂ : ℕ))))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个整数 $\\ell>2$，是否存在实常数 $C_\\ell$，使得对所有正整数 $X$ 都有下式？",
+      "id": "zh-bound-quantifiers",
+      "lean_fragment": " ∀ ℓ : ℕ, 2 < ℓ → ∃ C : ℝ, ∀ X : ℕ, 0 < X →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\frac{1}{X}\\sum_{n=1}^{X} f_\\ell(n)\\le C_\\ell \\,?\n$$",
+      "id": "zh-mean",
+      "lean_fragment": "   let total : ℕ := (Finset.range X).sum (fun k => countBlocks ℓ (k + 1))\n   (total : ℝ) / (X : ℝ) ≤ C)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ae28bdb66fca3cd0003eac9719e7b12264ad0a30",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the finite count of consecutive divisor blocks and the existence of a bound on their mean for each fixed length.",
+      "credit": "Paul Erdős and R. R. Hall proposed the conjecture in 1978. Paul Erdős and Gérald Tenenbaum later studied examples with small block counts and lower bounds for the maximum block count.",
+      "motivation": "A bound would control the mean number of pairwise coprime divisor blocks of any fixed length of at least three, even when individual integers have many such blocks.",
+      "statement": "For every integer $\\ell>2$, does there exist a real constant $C_\\ell$ such that every positive integer $X$ satisfies\n$$\n\\frac{1}{X}\\sum_{n=1}^{X} f_\\ell(n)\\le C_\\ell \\,?\n$$",
+      "title": "Bounded Mean Count of Pairwise Coprime Consecutive Divisor Blocks"
+    },
+    "zh": {
+      "contribution": "Lean 目标形式化了连续因子区块的有限计数，以及每种固定长度下平均区块数存在上界的断言。",
+      "credit": "Paul Erdős 与 R. R. Hall 在 1978 年提出此猜想。Paul Erdős 与 Gérald Tenenbaum 后来给出了区块数较小的实例，并证明了最大区块数的下界。",
+      "motivation": "固定区块长度后，均值上界可以约束这类区块在正整数中的总体出现量，即使个别整数含有许多此类区块。",
+      "statement": "对每个整数 $\\ell>2$，是否存在实常数 $C_\\ell$，使得对所有正整数 $X$ 都有下式？\n$$\n\\frac{1}{X}\\sum_{n=1}^{X} f_\\ell(n)\\le C_\\ell \\,?\n$$",
+      "title": "两两互素的连续因子区块的平均个数是否有界"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-055559-01C3-BoundedMeanOfPairwiseCoprimeConsecutiveDivisorBlocks",
+  "review_scope": {
+    "boundary_cases": "允许的最小块长是三。τ(n) 小于 ℓ 时起点集合为空，等于 ℓ 时恰有一个候选。X=1 时均值为零，X=0 由正性前提排除。",
+    "correspondence": {
+      "conclusion": "每个允许的 ℓ 都存在一个实数 C，使从一到任意正整数 X 的区块计数之和除以 X 至多为 C。C 的位置允许它依赖 ℓ。",
+      "correspondence": "题面从一计数的起点 i 对应 Lean 的 i−1，块内偏移 j 保持相同。求和参数 k 从零起对应 n=k+1，计数和与截点在除法前提升为实数。",
+      "definitions": "f_ℓ(n) 按起点计数。正整数 n 的因子用 Nat.nth 按从零开始的秩取出。每个起点检验其后 ℓ 个位置中所有不同位置对，保留两两互素者。",
+      "hypotheses": "ℓ 是大于二的整数，X 与被平均的 n 是正整数。n 的正性由求和项 k+1 保证，X 的正性作为显式前提。",
+      "reviewer": "site-review-UppXKN-ae9DyjtSiZkBUfKsJYng1J0MnV6fPLP8l0DI",
+      "scope": "登记单独的长区块均值猜想。1978 年同页的相邻两项计数有不同的均值、密度和逐点问题。1989 年第 289–290 页的定理 5、6 给出小值实例和最大值下界。",
+      "source_statement": "Erdős 和 Hall 的 1978 年期刊版印本第 483 页在定理 2 的证明前定义区块计数，并猜想每个大于二的块长都具有有界均值。第 479 页定义按升序排列的正因子。"
+    },
+    "dependencies": "冻结命题只导入 Mathlib。静态核对所用接口为 Nat.nth、Nat.divisors、Nat.Coprime、Fin、Finset.filter、Finset.range 和实数运算。目标构建及解答须用题仓正式 CI 与同次产物验收。",
+    "domains": "正整数的因子集合有 τ(n) 个元素。所有合法块长和截点均可用 ℕ 表示。区块个数为自然数，均值、上界及比较都在 ℝ 中。",
+    "nonvacuity": "取 ℓ=3 和 n=6 时区块 1、2、3 计一次，后续区块 2、3、6 未通过。取 ℓ=3 和 X=6 时均值为六分之一，因此零上界无法覆盖所有截点。",
+    "preparer": "site-publication-ae28bdb66fca3cd0003eac9719e7b12264ad0a30",
+    "reviewer": "site-review-UppXKN-ae9DyjtSiZkBUfKsJYng1J0MnV6fPLP8l0DI",
+    "source_sha256": "15286b4a5c1b9d46083779a32a851efcdaa86efc80e497c3419dee9afe98470c",
+    "target_digest": "4f93a4efef75c8a8ae4d2a3b84224d9a743a3da8611a6a1e1fdf2dc969bd8295"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "R. R. Hall"
+    ],
+    "locator": "Printed p. 483, final paragraph immediately before the proof of Theorem 2.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and R. R. Hall proposed the bounded-mean conjecture in their 1978 paper.",
+    "revision": "ae28bdb66fca3cd0003eac9719e7b12264ad0a30",
+    "sha256": "15286b4a5c1b9d46083779a32a851efcdaa86efc80e497c3419dee9afe98470c"
+  },
+  "source_digest": "15286b4a5c1b9d46083779a32a851efcdaa86efc80e497c3419dee9afe98470c",
+  "sources": {
+    "README.md": {
+      "sha256": "15286b4a5c1b9d46083779a32a851efcdaa86efc80e497c3419dee9afe98470c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n(let countBlocks : ℕ → ℕ → ℕ := fun ℓ n =>\n   let divisorAt : ℕ → ℕ := Nat.nth (· ∣ n)\n   (Finset.univ.filter (fun i : Fin (n.divisors.card + 1 - ℓ) =>\n     ∀ j₁ j₂ : Fin ℓ, j₁ < j₂ →\n       Nat.Coprime (divisorAt ((i : ℕ) + (j₁ : ℕ)))\n         (divisorAt ((i : ℕ) + (j₂ : ℕ))))).card\n ∀ ℓ : ℕ, 2 < ℓ → ∃ C : ℝ, ∀ X : ℕ, 0 < X →\n   let total : ℕ := (Finset.range X).sum (fun k => countBlocks ℓ (k + 1))\n   (total : ℝ) / (X : ℝ) ≤ C)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "4f93a4efef75c8a8ae4d2a3b84224d9a743a3da8611a6a1e1fdf2dc969bd8295"
+  },
+  "target_id": "proposition"
+}

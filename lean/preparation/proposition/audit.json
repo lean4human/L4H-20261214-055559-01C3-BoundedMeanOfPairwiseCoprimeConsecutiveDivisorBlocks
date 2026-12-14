@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "当 n=1 时首末因子同为一，序列只有一个元素。长度大于二的任何块均无合法起点。",
+      "clause": "en-divisor-order",
+      "conclusion": "题面两端 1 与 n 都出现在 Lean 枚举中。Nat.nth 的零基秩加一等于英文因子下标。",
+      "definitions": "Nat.nth (· ∣ n) 按自然数大小枚举满足整除关系的自然数。正 n 排除零因子，所以第零项对应题面 d₁。",
+      "dependencies": "Nat.nth 提供有序秩，Nat.divisors 提供同一正整数因子集合的有限基数。后续 Fin 界限制取用范围。",
+      "hypotheses": "正性使每个自然数因子介于一和 n 之间，保证递增序列有限，且 n.divisors.card 给出它的长度。",
+      "nonvacuity": "例如 n=6 的有序因子恰为 1、2、3、6，前四个零基秩都有实际对应的因子。",
+      "quantifiers": "英文从任意正整数 n 的全部正因子开始。Lean 的取值函数固定 n 后枚举因子，实际调用的 n 由 k+1 给出。",
+      "scope_and_credit": "递增记号来自 1978 年印本第 479 页的引言。第 483 页沿用这些因子下标定义区块。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "τ(n)<ℓ 时自然数减法得到零，Fin 0 的基数为零。τ(n)=ℓ 时唯一候选为零基起点零。",
+      "clause": "en-block-starts",
+      "conclusion": "过滤后的基数是通过互素检验的区块数。两个合格区块可以重叠，分别由各自的起点计数。",
+      "definitions": "零基起点 i 运行在 Fin (τ(n)+1−ℓ) 中。英文的一基起点加到区块长度减一，正好给出区块最后一项。",
+      "dependencies": "Fin 的上界由 n.divisors.card 得出。Finset.univ 枚举这些有限起点，filter 检验条件，card 返回自然数。",
+      "hypotheses": "τ(n) 是全部正因子的个数。合法起点必须容纳连续 ℓ 项，起点和块内偏移之和严格小于 τ(n)。",
+      "nonvacuity": "取 n=30 和 ℓ=3，起点分别对应区块 1、2、3 和 2、3、5，两者共享因子项但分别计数。",
+      "quantifiers": "对固定的 ℓ 与 n 逐个检查每个合法起点。对起点通过一次区块检验后，Finset.card 增计一次。",
+      "scope_and_credit": "第 483 页原问明确按合格下标计数。英文写出起点的上下界和短序列的取零约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ℓ=3 时须检验三对位置，其中包含间隔为二的首末项。相同下标和反序下标由严格顺序处理。",
+      "clause": "en-pairwise",
+      "conclusion": "起点通过过滤当且仅当每个不同位置对的最大公因数为一。这确立了整块的两两互素。",
+      "definitions": "英文的最大公因数等于一对应 Nat.Coprime。两个输入都取同一零基起点加各自偏移处的因子。",
+      "dependencies": "Fin 的严格次序对应底层自然数的严格次序。Nat.Coprime 使用自然数的最大公因数。",
+      "hypotheses": "Fin ℓ 给出从零到 ℓ−1 的偏移。严格顺序使每对不同位置恰检验一次，覆盖所有内部位置对。",
+      "nonvacuity": "n=60 的区块 2、3、4 中，相邻两对均互素，但首末项的最大公因数为二，因此该区块被排除。",
+      "quantifiers": "每个块内对任意零基偏移 j₁、j₂，在 j₁<j₂ 时检查互素。两者独立遍历 Fin ℓ 中的所有偏移。",
+      "scope_and_credit": "英文条件对应第 483 页原句中的所有偏移对。1989 年第 289 页写作区块内最大公因数的最大值等于一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ℓ=2 和 X=0 在目标中不产生义务。ℓ=3 与 X=1 均需满足各自量词下的要求。",
+      "clause": "en-bound-quantifiers",
+      "conclusion": "目标 P 直接表达有界性。否证 P 等价于有一个 ℓ≥3，使每个实数候选上界都被某个正截点的均值超过。",
+      "definitions": "Lean 的 ℓ : ℕ 和 X : ℕ 加上各自下界表示题面允许的整数。C : ℝ 对应英文实常数 C_ℓ。",
+      "dependencies": "外层量词只依赖自然数、实数和前面的区块定义，命题入口是闭合的 wishpool_target_prop。",
+      "hypotheses": "2<ℓ 和 0<X 各自约束对应变量。满足这些前提的整数全部出现在 Lean 的自然数量词范围内。",
+      "nonvacuity": "例如 ℓ=3 的上界必须同时覆盖 X=1 与 X=6，后者的均值为六分之一，不能为每个截点另选上界。",
+      "quantifiers": "外层依次为任意 ℓ、存在 C、任意 X。每个 C 可依赖于此前固定的 ℓ，并须覆盖其后的所有正截点。",
+      "scope_and_credit": "第 483 页的 for every l > 2 对应这个逐块长上界。各长度可拥有不同的常数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "X=1 时 range 含 k=0，且 1 无三项以上区块。若原文按充分大截点理解，有限个初值可并入上界。",
+      "clause": "en-mean",
+      "conclusion": "Lean 的弱不等式与英文式的至多一致。它也可等价写成累计区块数至多为 C 乘以 X。",
+      "definitions": "函数在 k+1 上计数，故总和首项使用 n=1、末项使用 n=X。total 和 X 转为实数后计算商。",
+      "dependencies": "Finset.range 和 Finset.sum 提供有限自然数求和，随后使用自然数到实数的强制转换。",
+      "hypotheses": "X 的严格正性保证实数分母非零。求和中的每个 k+1 也保证因子计数只用于正整数。",
+      "nonvacuity": "在 ℓ=3 的初值 n=1 至 6 中，仅 n=6 有合格区块。因此 X=6 的和为一，实数商为六分之一。",
+      "quantifiers": "对固定 ℓ 和正 X，每个整数 n 从一到 X 都贡献一次。Finset.range X 以 k 从零到 X−1 实现。",
+      "scope_and_credit": "第 483 页使用 mean value 表述。按所有正整数取前缀算术平均，符合该页对相邻因子计数的求和语境。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "中文首末端在 n=1 时指同一个因子一。因子数小于三，此时任何允许块长的计数均为零。",
+      "clause": "zh-divisor-order",
+      "conclusion": "递增顺序由 Nat.nth 在自然数上的枚举保证。每个因子只对应一个秩，区块通过这些秩访问。",
+      "definitions": "中文 d₁ 是最小正因子一。Nat.nth 的第零项给出一，最后一个有效秩对应中文 d_{τ(n)}=n。",
+      "dependencies": "Mathlib 的自然数整除谓词、Nat.nth 和 Nat.divisors 分别决定集合、次序与基数。",
+      "hypotheses": "n>0 让谓词 d∣n 只选择正自然数，并保证选中的 d≤n，因此有限基数正是 τ(n)。",
+      "nonvacuity": "例如 n=30 的因子顺序开头为 1、2、3、5，说明 Lean 枚举相邻因子秩时可以跨过整数四。",
+      "quantifiers": "中文固定任一正整数 n 后列出全部正因子。Lean 在平均中分别对每个 k+1 形成其有序因子枚举。",
+      "scope_and_credit": "中文定义采用 1978 年原文第 479 页介绍的有序正因子。第 483 页的定义以该序列为输入。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "不足 ℓ 项时两边都取零。刚好 ℓ 项时中文只允许 i=1，Lean 只允许 i=0。",
+      "clause": "zh-block-starts",
+      "conclusion": "每个符合条件的中文区块在 Finset 过滤后的起点中有唯一对应项，基数因此与 f_ℓ(n) 相同。",
+      "definitions": "中文起点从一编号，Lean 起点从零编号，两者相差一。计数的是过滤后起点集合的元素数。",
+      "dependencies": "Nat 的截断减法保证短序列产生 Fin 0，无需对不存在的区块取因子。Finset.card 给出零计数。",
+      "hypotheses": "要放下连续 ℓ 项，最末下标 i+ℓ−1 至多为 τ(n)，等价于中文 i≤τ(n)−ℓ+1 的上界。",
+      "nonvacuity": "n=6、ℓ=3 时有两个候选起点，首块通过且第二块因含二与六而失败，过滤后只剩一个起点。",
+      "quantifiers": "对固定 n 与 ℓ，中文计所有合格起点。Lean 对每个 Fin 起点调用一次块内两两互素测试。",
+      "scope_and_credit": "第 483 页定义按起点计数。中文显式展开了由有序因子表隐含的起点范围与空集边界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在最短允许块长三时，首项和末项也参与检验。顺序约束只保留同一对位置的正序。",
+      "clause": "zh-pairwise",
+      "conclusion": "过滤条件覆盖每组不同位置的两数关系。满足条件时整个区块的各项两两互素。",
+      "definitions": "中文公式的两个因子位于相同块起点加相应偏移处。Nat.Coprime 所表达的就是两数公因数最大值为一。",
+      "dependencies": "判断使用 Nat.Coprime 与 Fin 的顺序，位置相加前将 Fin 的元素转成自然数。",
+      "hypotheses": "每个偏移在 ℓ 项的范围内。候选起点保证两次取因子都在 n 的实际因子表中。",
+      "nonvacuity": "取 n=60 时，因子 2、3、4 连续且首末项有公因数二。中文公式与 Lean 过滤均排除此块。",
+      "quantifiers": "中文对满足 0≤j₁<j₂≤ℓ−1 的每个位置对断言互素。Lean 用两个 Fin ℓ 和严格不等式表达。",
+      "scope_and_credit": "第 483 页逐对指定偏移，中文保留了两个下标以及全称范围。该区块定义也与 1989 年论文一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "块长恰为三时适用断言。截点恰为一时也适用，均值为零，因此满足断言的 C 必须非负。",
+      "clause": "zh-bound-quantifiers",
+      "conclusion": "Lean 闭合目标选择肯定有界的方向。若某个长度对任意实数上界均存在超过它的正截点，则得到否证。",
+      "definitions": "块长和截点以自然数表示。题面整数条件使这种表示覆盖所有所需值，上界选在实数中。",
+      "dependencies": "有限计数嵌入实数后才比较，实常数的存在性由外层命题提出，没有加入额外数学假设。",
+      "hypotheses": "ℓ>2 与 X>0 是两处不同的蕴含前提，保证只对允许块长和正截点要求不等式。",
+      "nonvacuity": "长度三与截点六给出正均值。这个实例说明截点量词覆盖实际的计数约束。",
+      "quantifiers": "中文的对每个、存在、对所有分别对应 ∀ ℓ、∃ C、∀ X。前一量词给出 C 可依赖的固定块长。",
+      "scope_and_credit": "中文忠实保留 1978 年原问的逐长度猜想，选择固定长度的统一上界来展开有界一词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "X=1 时只求 n=1 的零计数。取实数截点时，分子由其整数部分决定，非负性保证整数截点的上界也控制实数截点。",
+      "clause": "zh-mean",
+      "conclusion": "中文公式的 ≤ 与 Lean 的 ≤ 一致，包含均值恰好达到上界的情形。",
+      "definitions": "total 把各 n 的区块数相加。实数除法用 X 作分母，得到题面所问的前缀算术平均。",
+      "dependencies": "有限集合的 sum 先在自然数中计算整数总数。两次实数强制转换保留分数均值。",
+      "hypotheses": "X 为正使求和有定义域内的首项，实数分母也严格为正。区块计数本身始终为非负整数。",
+      "nonvacuity": "以 ℓ=3、X=6 为例，中文式与 Lean 式都将唯一合格区块的计数一除以六。",
+      "quantifiers": "中文求和下标 n 遍历一到 X 的所有整数。Lean 遍历恰有 X 项的 range X 并向前平移一。",
+      "scope_and_credit": "题面展开 1978 年原文的均值断言。1989 年极大值下界属于不同的统计量，不能单独判断这里的均值。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1235af0916c5901fbeccb78dfbf3ed8baa51d995bf2bf2e4d1192c104ec41bbc",
+  "repository": "lean4human/L4H-20261214-055559-01C3-BoundedMeanOfPairwiseCoprimeConsecutiveDivisorBlocks",
+  "reviewer_operation": "site-review-UppXKN-ae9DyjtSiZkBUfKsJYng1J0MnV6fPLP8l0DI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核读了 Erdős 与 Hall 1978 年期刊版的实际页图。第 479 页固定递增正因子序列，第 480 页定义基本两项计数，第 483 页定理 2 证明前的末段定义长度为 ℓ 的逐对互素区块并问每个 ℓ>2 的均值是否有界。两种语言保留原问的定义与范围，并以有限前缀平均展开有界性。对充分大的截点有界时可加入有限个早期均值而得到全截点上界。1989 年论文同一定义下的小值构造和极大值下界给出了相关信息，所核材料没有给出该均值断言的完整证明或否证。",
+  "source_digest": "15286b4a5c1b9d46083779a32a851efcdaa86efc80e497c3419dee9afe98470c",
+  "target_id": "proposition"
+}
